@@ -29,6 +29,7 @@ Route::prefix('/admin/')->group(function () {
     //**PROFILE UPDATE */
     Route::get('/profile', [BackendProfileController::class, 'index'])->name('profile.index');
     Route::post('/profile', [BackendProfileController::class, 'update'])->name('profile.update.own');
+    Route::post('/profile-image', [BackendProfileController::class, 'updateImage'])->name('profile.update.image');
     
 });
 

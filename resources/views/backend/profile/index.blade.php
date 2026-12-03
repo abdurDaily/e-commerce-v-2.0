@@ -4,6 +4,20 @@
     <div class="row">
         <div class="col-lg-8">
             <h4>Profile Details</h4>
+
+            <form action="{{ route('profile.update.image') }}" method="post" enctype="multipart/form-data">
+                @csrf
+                <label for="image">Image Update</label>
+                <input type="file" class="form-control mb-2 p-3" name="image">
+                @error('image')
+                    
+                @enderror
+
+                <button type="submit" class="btn btn-primary mb-3"> Upload </button> <br>
+                <img width="200" src="{{ Auth::user()->image ? asset('images/profile/' . Auth::user()->image) : asset('placehlder.jpg') }}" alt="Profile Image">
+
+            </form>
+
         </div>
         <div class="col-lg-4">
             <div class="card">

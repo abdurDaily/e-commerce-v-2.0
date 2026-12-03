@@ -39,4 +39,30 @@ class ProfileController extends Controller
 
         return "update data";
     }
+
+    //* UPDATE IMAGE
+    public function updateImage(Request $request){
+        $request->validate([
+            'image' => 'required|image|mimes:jpeg,png,jpg,gif,webp',
+        ],[
+            'image.required' => 'Please select an image to upload.',
+            'image.image' => 'The selected file must be an image.',
+            'image.mimes' => 'The image must be a file of type: jpeg, png, jpg, gif, webp.',
+        ]);
+
+        $user = Auth::user();
+
+        if($user){
+            // Handle image update logic here
+            if($request->hasFile('image')){
+                $image = $request->hasFile('image');
+                $imageName = time() . '.' . $request->image->extension();
+                $request->image->move(public_path('images/profile'), $imageName);
+                $user->update([
+                    'image' => $imageName,
+                ]);
+                return back()->with('success', 'password updated successfully!');
+            }
+        }
+    }
 }
