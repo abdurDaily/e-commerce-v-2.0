@@ -142,10 +142,17 @@
 
           <ul class="menu-inner py-1">
             <!-- Dashboard -->
-            <li class="menu-item active">
+            <li class="menu-item ">
               <a href="index.html" class="menu-link">
                 <i class="menu-icon tf-icons bx bx-home-circle"></i>
                 <div data-i18n="Analytics">Dashboard</div>
+              </a>
+            </li>
+            <!--  Category  -->
+            <li class="menu-item {{ request()->routeIs('category.*') ? 'active' : '' }}">
+              <a href="{{ route('category.index') }}" class="menu-link">
+                <i class="menu-icon tf-icons bx bx-home-circle"></i>
+                <div data-i18n="Analytics"> Category </div>
               </a>
             </li>
 

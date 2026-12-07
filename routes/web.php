@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\backend\CategoryController;
 use App\Http\Controllers\Backend\ProfileController as BackendProfileController;
 use App\Http\Controllers\ProfileController;
 use Illuminate\Support\Facades\Route;
@@ -31,6 +32,9 @@ Route::prefix('/admin/')->group(function () {
     Route::post('/profile', [BackendProfileController::class, 'update'])->name('profile.update.own');
     Route::post('/profile-image', [BackendProfileController::class, 'updateImage'])->name('profile.update.image');
     
+    //**CATEORY.. */
+    Route::get('/category', [CategoryController::class, 'index'])->name('category.index');
+
 });
 
 
